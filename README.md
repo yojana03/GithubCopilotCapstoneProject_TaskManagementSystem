@@ -26,6 +26,9 @@ preparation. The orchestrator is in `.github/agents/`. Follow the approval
 gates and keep all outputs grounded in the actual user story and target
 repository.
 
+For a timed walkthrough of the agents, prompts, API, tests, and PR, see the
+[demo guide](./DEMO_GUIDE.md).
+
 The PR preparation prompt includes Summary, Changes Made, Test Evidence, Known
 Limitations, and Reviewer Checklist. Creating or merging a PR still requires
 an available Git remote/tool and user authorization.
