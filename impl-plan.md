@@ -20,7 +20,7 @@ workspace alongside the task API.
 | P9 | P1 | Verify with JDK 21 | P8 | Run Maven tests and package; confirm no source/doc side effects outside scope. | Done — `mvn clean verify`; 11 tests passed on JDK 21.0.13.1 |
 | P10 | P1 | Structured code review | P9 | Evaluate correctness, security, error handling, coverage, clarity, DRY, and dependencies; resolve findings. | Done — no blocking findings |
 | P11 | P2 | Prepare PR content | P10 | Provide required sections, reviewer checklist, and changelog entry. | Done — see `PR_DESCRIPTION.md` |
-| P12 | P2 | Commit approved work locally | P11 | Initialize Git in this workspace and commit the reviewed deliverables. | In progress |
+| P12 | P2 | Commit approved work locally | P11 | Initialize Git in this workspace and commit the reviewed deliverables. | Done — `3585251` |
 | P13 | P2 | Create remote PR | P12 | Create a PR with the prepared description after a remote is configured and authorized. | Blocked — no remote configured |
 
 ## Blockers and assumptions
