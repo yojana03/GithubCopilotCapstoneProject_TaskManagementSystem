@@ -21,6 +21,9 @@ documentation-sync generator.
 - The source Word user story available locally. Jira/Confluence access is only
   available if an authorized integration is configured; otherwise use a local
   export or pasted content.
+- A JDK 21 installation selected as `JAVA_HOME`. The project targets Java 21;
+  Maven on Java 17 will fail when compiling with `release version 21 not
+  supported`.
 
 Check the Java version before running the app:
 
@@ -31,6 +34,15 @@ mvn -version
 
 The project targets Java 21. If `java -version` reports Java 17, select/install
 a JDK 21 before the live build. The CI workflow uses Java 21.
+
+If needed, set `JAVA_HOME` to your JDK 21 installation in the current
+PowerShell session before running Maven:
+
+```powershell
+$env:JAVA_HOME = 'C:\Path\To\jdk-21'
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+java -version
+```
 
 ### GitHub demo state
 
@@ -126,8 +138,11 @@ use a disposable copy so the approved version is preserved.
 In the repository root, start the API:
 
 ```powershell
+$env:SERVER_PORT = '8081'  # Optional; use when the default port 8080 is busy.
 mvn spring-boot:run
 ```
+
+Without `SERVER_PORT`, Spring Boot uses port 8080.
 
 In a second PowerShell terminal, create one high-priority task and one task
 without an explicit priority:
@@ -174,6 +189,17 @@ The REST controller is
 [`TaskController`](./src/main/java/com/example/taskmanager/api/TaskController.java).
 The task is persisted with JPA/H2; Flyway's migrations create the schema and
 default existing rows to `MEDIUM`.
+
+To stop the server, find and inspect the listener PID for the port you chose,
+then stop that specific process:
+
+```powershell
+Get-NetTCPConnection -LocalPort 8081 -State Listen |
+  Select-Object LocalAddress, LocalPort, OwningProcess
+Stop-Process -Id <PID>
+```
+
+Replace `<PID>` with the listener PID you verified belongs to this task API.
 
 ### 6. Show review and verification evidence (1 minute)
 
@@ -239,6 +265,13 @@ checks that a pre-existing task receives the `MEDIUM` default.
 - Mockito emits a non-blocking dynamic-agent warning under JDK 21.
 - Automated suggestions are reviewed by humans at requirements, design, code
   review, and PR stages.
+
+## Current local run
+
+The task API is currently running at `http://localhost:8081`. Port 8080 was
+already occupied by another Java process, which was left untouched. The
+in-memory database currently contains the smoke-test tasks “Fix authentication”
+(`HIGH`) and “Write release notes” (`MEDIUM`). Restarting the API clears them.
 
 ## Optional demo order for all stage prompts
 
