@@ -20,8 +20,8 @@ workspace alongside the task API.
 | P9 | P1 | Verify with JDK 21 | P8 | Run Maven tests and package; confirm no source/doc side effects outside scope. | Done — `mvn clean verify`; 11 tests passed on JDK 21.0.13.1 |
 | P10 | P1 | Structured code review | P9 | Evaluate correctness, security, error handling, coverage, clarity, DRY, and dependencies; resolve findings. | Done — no blocking findings |
 | P11 | P2 | Prepare PR content | P10 | Provide required sections, reviewer checklist, and changelog entry. | Done — see `PR_DESCRIPTION.md` |
-| P12 | P2 | Commit approved work locally | P11 | Initialize Git in this workspace and commit the reviewed deliverables. | Done — `3585251` |
-| P13 | P2 | Create remote PR | P12 | Push the feature branch and create a PR using the prepared description. | In progress — moving the already-published changes to a review branch with user authorization |
+| P12 | P2 | Publish reviewed work on a feature branch | P11 | Publish the approved files on a branch based on `main`, preserving the review gate. | Done — `feature/us-001-task-priority` |
+| P13 | P2 | Create remote PR | P12 | Create a PR with the prepared required sections and reviewer checklist. | Done — [PR #4](https://github.com/yojana03/GithubCopilotCapstoneProject_TaskManagementSystem/pull/4) |
 
 ## Blockers and assumptions
 
@@ -30,6 +30,5 @@ workspace alongside the task API.
   Task Management System source was present.
 - The default host Java remains 17; JDK 21.0.13.1 was temporarily used for
   verification.
-- To provide a meaningful PR against the initially empty repository, the user
-  authorized a forward commit that temporarily empties `main`; the feature
-  branch restores the reviewed application and scaffold for review.
+- `main` contains the authorized empty-repository baseline so the PR can
+  introduce the reviewed files; do not merge until review and CI are complete.
