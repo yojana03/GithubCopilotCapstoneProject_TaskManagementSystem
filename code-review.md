@@ -28,8 +28,10 @@ migrations, error handling, tests, CI, and dependencies.
   baseline was created from the story's stated routes and example response;
   compatibility with an unseen application cannot be verified.
 - No changelog existed, so an Unreleased entry is added for this implementation.
-- No Git remote is configured in this workspace; PR creation cannot be
-  completed here.
+- The supplied remote is configured, but Git push was rejected because no
+  valid local GitHub credential is available. PR creation cannot be completed
+  until the user signs into GitHub through an approved local credential
+  manager/CLI flow. No credential should be pasted into chat.
 
 ## Disposition
 

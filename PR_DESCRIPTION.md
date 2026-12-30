@@ -40,8 +40,8 @@ same Maven verification with Java 21.
 - The default system Java remains 17; JDK 21 was used from a temporary
   extraction for verification.
 - Mockito prints a non-blocking dynamic-agent compatibility warning on JDK 21.
-- No Git remote is configured, so this draft could not be submitted as an
-  actual pull request.
+- The GitHub remote is configured, but local GitHub authentication rejected
+  the push. This draft has not been submitted as a pull request.
 
 ## Reviewer Checklist
 
