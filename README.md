@@ -27,7 +27,8 @@ gates and keep all outputs grounded in the actual user story and target
 repository.
 
 For a timed walkthrough of the agents, prompts, API, tests, and PR, see the
-[demo guide](./DEMO_GUIDE.md).
+[demo guide](./DEMO_GUIDE.md) or download the
+[Word demo guide](./DEMO_GUIDE.docx).
 
 The PR preparation prompt includes Summary, Changes Made, Test Evidence, Known
 Limitations, and Reviewer Checklist. Creating or merging a PR still requires

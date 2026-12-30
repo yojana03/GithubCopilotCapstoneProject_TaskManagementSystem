@@ -11,7 +11,8 @@ API tests, and verified through Maven CI.
 
 - Added `requirements.md`, `architecture.md`, `design-review.md`,
   `impl-plan.md`, and `code-review.md` to capture the approved SDLC artifacts.
-- Added `DEMO_GUIDE.md` and linked it from `README.md` for the live walkthrough.
+- Added `DEMO_GUIDE.md` and `DEMO_GUIDE.docx`, linked from `README.md`, for the
+  live walkthrough and shareable Word handout.
 - Added Copilot repository instructions, requirements and orchestration agents,
   stage prompts, and the requirements-intake skill.
 - Added a Java 21 Spring Boot/Maven task API with create, list, get, update,
