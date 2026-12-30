@@ -29,8 +29,8 @@ migrations, error handling, tests, CI, and dependencies.
   compatibility with an unseen application cannot be verified.
 - No changelog existed, so an Unreleased entry is added for this implementation.
 - The task implementation was initially pushed to `main` before a PR could be
-  created. Per the user's explicit authorization, the changes are being moved
-  to a review branch so the required PR can be opened.
+  created. Per the user's explicit authorization, `main` now has an empty
+  baseline and the implementation is on the review branch in PR #4.
 
 ## Disposition
 

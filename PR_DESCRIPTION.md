@@ -28,8 +28,9 @@ Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
-Run used checksum-verified Temurin JDK 21.0.13.1. CI is configured to run the
-same Maven verification with Java 21.
+The local run used checksum-verified Temurin JDK 21.0.13.1. The
+[GitHub Actions Verify run](https://github.com/yojana03/GithubCopilotCapstoneProject_TaskManagementSystem/actions/runs/52707573742)
+also completed successfully for the PR head.
 
 ## Known Limitations
 
@@ -40,8 +41,6 @@ same Maven verification with Java 21.
 - The default system Java remains 17; JDK 21 was used from a temporary
   extraction for verification.
 - Mockito prints a non-blocking dynamic-agent compatibility warning on JDK 21.
-- CI will run on the pull request; the local `mvn clean verify` result is
-  included above.
 
 ## Reviewer Checklist
 
